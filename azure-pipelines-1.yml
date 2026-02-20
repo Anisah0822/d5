@@ -1,14 +1,3 @@
-# Maven
-# Build your Java project and run tests with Apache Maven.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/java
-
-trigger:
-- master
-
-pool:
-  vmImage: ubuntu-latest
-
 steps:
 - task: Maven@3
   inputs:
@@ -21,4 +10,5 @@ steps:
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
     goals: 'package'
 
-mvn package
+- bash: mvn package
+  displayName: "Run mvn package (extra)"
